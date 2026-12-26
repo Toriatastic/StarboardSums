@@ -141,6 +141,12 @@ button.room:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:focus-visib
 .field{display:block;margin:10px 0 4px;font-weight:600}
 .inp{width:100%;min-height:50px;border:3px solid var(--navy);border-radius:14px;padding:8px 12px;font-size:19px;background:#fff;color:var(--navy)}
 .pills{display:flex;gap:8px;margin:6px 0}
+.tp{margin:12px 0}.tp .th{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tp .bar{height:12px;border-radius:8px;background:#dfe3fb;border:2px solid var(--navy);overflow:hidden;margin:5px 0 2px}.tp .bar i{display:block;height:100%;background:#2fb877}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px;background:#e4e8ff;color:#1a1f4d;border:1.5px solid #1a1f4d}
+.tag.g{background:#c8f3d8}.tag.y{background:#fff0b8}.tag.o{background:#ffd9cf}
+.qk{margin:4px 0 6px;font-weight:700;color:#7a4a00}
+.pills.six{flex-wrap:wrap}.pills.six .pill{flex:1 1 28%;min-height:50px}
 .pill{flex:1;min-height:56px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;line-height:1.2;padding:6px}
 .pill[aria-pressed="true"]{background:var(--gold);box-shadow:0 4px 0 var(--navy)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -629,9 +635,144 @@ function gSci(b,t,g){
   if(k<.55){const n=ri(g,2,9),c=ri(g,1,9),x=ri(g,2,9)+0,v=n*x+c;return{q:n+'n + '+c+' = '+v+'. What is n?',a:x,exp:v+' '+MINUS+' '+c+' = '+(v-c)+', then '+DIV+' '+n+' = '+x,ex:x}}
   const bs=2*ri(g,2,8),h=ri(g,3,9),a=bs*h/2;return{q:'A solar panel is a triangle with base '+bs+' cm and height '+h+' cm. What is its area in cm²?',a,exp:'Area = base '+TIMES+' height '+DIV+' 2 = '+bs+' '+TIMES+' '+h+' '+DIV+' 2 = '+a,ex:bs*h/2};
 }
-const CH={o2:gO2,h2o:gH2O,food:gFood,pow:gPow,sci:gSci};
-function question(band,chore,tier,seed){
-  const g=mb(hc(seed));
+/* ---------- year-specific chores (national curriculum) ---------- */
+let YR=1;
+const FACT=(g,L)=>{const f=pk(g,L);return{q:f[0],a:f[1],exp:f[2]||('The answer is '+f[1]+'.'),ex:null}};
+/* Year 1: number to 20, no times tables */
+function o2y1(t,g){
+  if(t===1){if(g()<.55){const x=ri(g,1,9);return{q:x+' + ? = 10',a:10-x,exp:x+' + '+(10-x)+' = 10',ex:10-x}}const x=ri(g,2,9);return{q:'10 '+MINUS+' '+x+' = ?',a:10-x,exp:'10 '+MINUS+' '+x+' = '+(10-x),ex:10-x}}
+  if(t===2){if(g()<.4){const [x,y]=arith(g,'-',8,20,2,7);return addsub(g,x,y,'-',false)}const x=ri(g,3,12),y=ri(g,2,8);return addsub(g,x,y,'+',false)}
+  const k=g();
+  if(k<.3){const x=ri(g,11,19);return{q:x+' + ? = 20',a:20-x,exp:x+' + '+(20-x)+' = 20',ex:20-x}}
+  if(k<.65){const x=ri(g,6,9),y=ri(g,5,9);return addsub(g,x,y,'+',false)}
+  const x=ri(g,11,18),y=ri(g,3,9);return addsub(g,x,y,'-',false);
+}
+function h2oy1(t,g){
+  if(t===1){const n=ri(g,1,10);return{q:'Double '+n+' = ?',a:2*n,exp:'Double '+n+' is '+n+' + '+n+' = '+2*n+'.',hint:'Double means the number plus itself.',ex:2*n}}
+  if(t===2){const y=pk(g,[2,5,10]),x=ri(g,2,y===2?5:4);return{q:Array(x).fill(y).join(' + ')+' = ?',a:x*y,exp:'Count in '+y+'s: '+Array.from({length:x},(_,i)=>y*(i+1)).join(', ')+'.',hint:'Count on in '+y+'s.',ex:x*y}}
+  const k=ri(g,1,10);return{q:'Share '+2*k+' space-sweets equally between 2 friends. How many does each friend get?',a:k,exp:'Half of '+2*k+' is '+k+'.',hint:'Share into 2 equal groups. This is the same as finding half.',ex:k};
+}
+function foody1(t,g){
+  const half=N=>({q:'Half of '+N+' = ?',a:N/2,exp:N+' '+DIV+' 2 = '+N/2,ex:N/2}),quarter=N=>({q:'A quarter of '+N+' = ?',a:N/4,exp:N+' '+DIV+' 4 = '+N/4,ex:N/4});
+  if(t===1)return half(2*ri(g,1,5));
+  if(t===2)return g()<.5?half(2*ri(g,3,10)):quarter(4*ri(g,1,3));
+  return g()<.5?quarter(4*ri(g,1,5)):half(2*ri(g,5,10));
+}
+function powy1(t,g){
+  if(t===1){const s=pk(g,SH1),w=pk(g,['sides','corners']);return{q:'How many '+w+' does a '+s[0]+' have?',a:s[1],exp:'A '+s[0]+' has '+s[1]+' '+w+'.',ex:null}}
+  if(t===2)return FACT(g,[['How many quarter turns make a whole turn?',4],['How many quarter turns make a half turn?',2],['How many half turns make a whole turn?',2]]);
+  const a=pk(g,SH1.slice(0,2)),b=pk(g,SH1),w=pk(g,['sides','corners']);return{q:art(a[0]).replace(/^./,c=>c.toUpperCase())+' '+a[0]+' and '+art(b[0])+' '+b[0]+'. How many '+w+' do they have altogether?',a:a[1]+b[1],exp:a[1]+' + '+b[1]+' = '+(a[1]+b[1])+'.',hint:'Count the '+w+' on each shape, then add.',ex:null};
+}
+function sciy1(t,g){
+  if(t===1){const s=pk(g,[2,5,10]),st=ri(g,0,3),seq=[1,2,3,4].map(i=>s*(i+st));return{q:'What comes next? '+seq.join(', ')+', ?',a:s*(5+st),exp:'The numbers go up in '+s+'s, so '+seq[3]+' + '+s+' = '+s*(5+st)+'.',ex:null}}
+  if(t===2){const n=ri(g,2,19),k=pk(g,[['1 more than',1],['1 less than',-1]]);return{q:k[0]+' '+n+' = ?',a:n+k[1],exp:k[0]+' '+n+' is '+(n+k[1])+'.',ex:n+k[1]}}
+  const k=g();
+  if(k<.5){const s=pk(g,[1,2,5,10]),st=s===1?ri(g,8,20):s===2?ri(g,10,30):s===5?ri(g,25,50):ri(g,50,100),seq=[0,1,2,3].map(i=>st-s*i);return{q:'What comes next? '+seq.join(', ')+', ?',a:st-4*s,exp:'The numbers go down in '+s+'s, so '+seq[3]+' '+MINUS+' '+s+' = '+(st-4*s)+'.',ex:null}}
+  const n=ri(g,11,18);return{q:'Which number is between '+(n-1)+' and '+(n+1)+'?',a:n,exp:n+' comes after '+(n-1)+' and before '+(n+1)+'.',ex:n};
+}
+/* Year 2: 2, 5, 10 times tables, 1/2 1/3 1/4 2/4 3/4, numbers to 100 */
+function o2y2(t,g){
+  if(t===1){if(g()<.4){const x=ri(g,3,19);return{q:x+' + ? = 20',a:20-x,exp:x+' + '+(20-x)+' = 20',ex:20-x}}const op=g()<.5?'+':'-',[x,y]=op==='+'?arith(g,'+',12,88,2,9):arith(g,'-',20,98,2,9);return addsub(g,x,y,op,false)}
+  if(t===2){if(g()<.3){const a=ri(g,2,9),b=ri(g,2,9),c=ri(g,2,9);return{q:a+' + '+b+' + '+c+' = ?',a:a+b+c,exp:a+' + '+b+' + '+c+' = '+(a+b+c),hint:'Add two numbers first, then add the third. Look for a pair that makes 10.',ex:a+b+c}}
+    if(g()<.5){const n=ri(g,12,70),y=10*ri(g,1,Math.min(5,Math.floor((99-n)/10)));return addsub(g,n,y,'+',false)}
+    const n=ri(g,20,98),y=10*ri(g,1,Math.min(5,Math.floor((n-1)/10)));return addsub(g,n,y,'-',false)}
+  if(g()<.5){const [x,y]=arith(g,'+',11,60,2,39);return addsub(g,x,y,'+',false)}const [x,y]=arith(g,'-',30,99,2,35);return addsub(g,x,y,'-',false);
+}
+function h2oy2(t,g){
+  const y=pk(g,[2,5,10]),x=ri(g,1,10),k=g();
+  if(t===1)return k<.5?mul(x,y):mul(y,x);
+  if(t===2)return k<.5?mul(x,y):dv(x,y);
+  return k<.35?mul(ri(g,2,12),y):k<.7?dv(ri(g,2,12),y):missing(x,y);
+}
+function foody2(t,g){
+  const amt=(n,d,N)=>({q:fr(n,d)+' of '+N+' = ?',a:N/d*n,exp:N+' '+DIV+' '+d+' = '+N/d+(n>1?', then '+TIMES+' '+n+' = '+N/d*n:''),ex:N/d*n});
+  if(t===1){const k=g();if(k<.5){const N=2*ri(g,4,20);return{q:'Half of '+N+' = ?',a:N/2,exp:N+' '+DIV+' 2 = '+N/2,ex:N/2}}const N=4*ri(g,2,10);return{q:'A quarter of '+N+' = ?',a:N/4,exp:N+' '+DIV+' 4 = '+N/4,ex:N/4}}
+  if(t===2){const k=g();if(k<.4)return amt(1,3,3*ri(g,2,6));if(k<.75)return amt(3,4,4*ri(g,1,6));return amt(2,4,4*ri(g,1,6))}
+  const k=g();if(k<.3)return amt(1,3,3*ri(g,3,8));if(k<.55)return amt(3,4,4*ri(g,2,10));if(k<.8)return amt(2,4,4*ri(g,2,10));return amt(1,4,4*ri(g,3,10));
+}
+/* Year 3: 3, 4 and 8 times tables, 3-digit numbers, right angles */
+function h2oy3(t,g){
+  const k=g();
+  if(t===1){const y=pk(g,[3,4,8]),x=ri(g,2,12);return k<.5?mul(x,y):mul(y,x)}
+  const T=[2,3,4,5,8,10];
+  if(t===2){const y=pk(g,T),x=ri(g,2,12);return k<.4?mul(x,y):k<.7?dv(x,y):missing(x,y)}
+  if(k<.5)return mul(ri(g,11,30),pk(g,[2,3,4,5,8]));const y=pk(g,[2,3,4,5]),x=ri(g,6,20);return dv(x,y);
+}
+function foody3(t,g){
+  const amt=(n,d,N)=>({q:fr(n,d)+' of '+N+' = ?',a:N/d*n,exp:N+' '+DIV+' '+d+' = '+N/d+(n>1?', then '+TIMES+' '+n+' = '+N/d*n:''),ex:N/d*n});
+  if(t===1){const d=pk(g,[2,3,4,5,6,8,10]);return amt(1,d,d*ri(g,2,10))}
+  if(t===2){const d=pk(g,[3,4,5,6,8,10]),n=ri(g,2,d-1);return amt(n,d,d*ri(g,2,10))}
+  if(g()<.5){const a=pk(g,[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5]]),m=ri(g,2,3),b2=a[1]*m;return{q:fr(a[0],a[1])+' = '+fr('?',b2),a:a[0]*m,exp:a[1]+' '+TIMES+' '+m+' = '+b2+', so '+a[0]+' '+TIMES+' '+m+' = '+a[0]*m,ex:a[0]*m}}
+  const d=ri(g,5,10),n1=ri(g,1,d-3),n2=ri(g,1,d-n1-1);return{q:fr(n1,d)+' + '+fr(n2,d)+' = '+fr('?',d),a:n1+n2,exp:'The bottoms match, so add the tops: '+n1+' + '+n2+' = '+(n1+n2),ex:n1+n2};
+}
+function powy3(t,g){
+  if(t===1)return FACT(g,[['How many right angles make a half turn?',2],['How many right angles make a whole turn?',4],['How many right angles make three quarters of a turn?',3],['How many right angles does a square have?',4],['How many right angles does a rectangle have?',4]]);
+  if(t===2)return FACT(g,[['How many pairs of parallel sides does a rectangle have?',2],['How many pairs of parallel sides does a square have?',2],['How many sides does a pentagon have?',5],['How many sides does a hexagon have?',6],['How many sides does an octagon have?',8]]);
+  const s=pk(g,SOL),w=pk(g,[['faces',1],['edges',2],['corners',3]]);return{q:'How many '+w[0]+' does a '+s[0]+' have?',a:s[w[1]],exp:'A '+s[0]+' has '+s[w[1]]+' '+w[0]+'.',ex:null};
+}
+function sciy3(t,g){
+  if(t===1){const s=pk(g,[4,8,50,100]),st=ri(g,0,3),seq=[1,2,3,4].map(i=>s*(i+st));return{q:'What comes next? '+seq.join(', ')+', ?',a:s*(5+st),exp:'The numbers go up in '+s+'s, so '+seq[3]+' + '+s+' = '+s*(5+st)+'.',ex:null}}
+  if(t===2){const n=ri(g,130,890),k=pk(g,[['100 more than',100],['100 less than',-100],['10 more than',10],['10 less than',-10]]);return{q:k[0]+' '+n+' = ?',a:n+k[1],exp:k[0]+' '+n+' is '+(n+k[1])+'.',ex:n+k[1]}}
+  if(g()<.55){const d=[ri(g,1,9),ri(g,1,9),ri(g,1,9)],pos=ri(g,0,2),n=d[0]*100+d[1]*10+d[2],dg=d[2-pos],v=dg*Math.pow(10,pos),names=['ones','tens','hundreds'];return{q:'In '+n+', what is the value of the '+dg+' in the '+names[pos]+' place?',a:v,exp:'The '+dg+' is in the '+names[pos]+' place, so it is worth '+v+'.',ex:v}}
+  const s=pk(g,[10,50,100]),st=ri(g,1,6),seq=[0,1,2,3].map(i=>s*(i+st)),m=ri(g,0,3),sh=seq.map((v,i)=>i===m?'?':v);return{q:'Find the missing number: '+sh.join(', '),a:seq[m],exp:'The numbers go up in '+s+'s, so the missing number is '+seq[m]+'.',ex:seq[m]};
+}
+/* Year 4: tables to 12 x 12, 4-digit numbers, decimals, symmetry, coordinates */
+function o2y4(t,g){
+  const op=g()<.5?'+':'-',w=g()<.5;
+  if(t===1){const [x,y]=arith(g,op,150,899,20,99);return addsub(g,x,y,op,w)}
+  if(t===2){const [x,y]=op==='+'?arith(g,'+',1000,6999,110,999):arith(g,'-',1500,8999,110,999);return addsub(g,x,y,op,w)}
+  const [x,y]=op==='+'?arith(g,'+',1200,5999,1100,3999):arith(g,'-',3000,9999,1100,2999);return addsub(g,x,y,op,w);
+}
+function h2oy4(t,g){
+  const k=g();
+  if(t===1){const y=pk(g,[6,7,9,11,12]),x=ri(g,2,12);return k<.4?mul(x,y):k<.7?dv(x,y):missing(x,y)}
+  return gH2O(2,t,g);
+}
+function foody4(t,g){
+  const amt=(n,d,N)=>({q:fr(n,d)+' of '+N+' = ?',a:N/d*n,exp:N+' '+DIV+' '+d+' = '+N/d+(n>1?', then '+TIMES+' '+n+' = '+N/d*n:''),ex:N/d*n});
+  if(t===1){const d=pk(g,[3,4,5,6,8,10]),n=ri(g,1,d-1);return amt(n,d,d*ri(g,3,12))}
+  if(t===2){const d=pk(g,[5,6,8,10,12]),n1=ri(g,3,d-1),n2=ri(g,1,n1-1);if(g()<.5)return{q:fr(n1,d)+' '+MINUS+' '+fr(n2,d)+' = '+fr('?',d),a:n1-n2,exp:'The bottoms match, so take away the tops: '+n1+' '+MINUS+' '+n2+' = '+(n1-n2),ex:n1-n2};const a=ri(g,1,d-3),b=ri(g,1,d-a-1);return{q:fr(a,d)+' + '+fr(b,d)+' = '+fr('?',d),a:a+b,exp:'The bottoms match, so add the tops: '+a+' + '+b+' = '+(a+b),ex:a+b}}
+  const k=g();
+  if(k<.45){const n=ri(g,1,9),k2=g()<.7;return k2?{q:'Write '+fr(n,10)+' as a decimal.',a:n/10,exp:fr(n,10)+' means '+n+' tenths, which is '+(n/10)+'.',hint:'Tenths are the first digit after the decimal point.',ex:n/10}:{q:'Write '+fr(n,100)+' as a decimal.',a:n/100,exp:fr(n,100)+' means '+n+' hundredths, which is '+(n/100)+'.',hint:'Hundredths are the second digit after the decimal point.',ex:n/100}}
+  if(k<.7){const f=pk(g,[[1,2,0.5],[1,4,0.25],[3,4,0.75]]);return{q:'Write '+fr(f[0],f[1])+' as a decimal.',a:f[2],exp:fr(f[0],f[1])+' = '+f[2],hint:'Remember: a half is 0.5, a quarter is 0.25 and three quarters is 0.75.',ex:f[2]}}
+  const n=ri(g,11,99),by=pk(g,[10,100]);return{q:n+' '+DIV+' '+by+' = ?',a:n/by,exp:'Dividing by '+by+' moves each digit '+(by===10?'1 place':'2 places')+' to the right: '+n+' '+DIV+' '+by+' = '+n/by+'.',hint:'Dividing by '+by+' moves every digit '+(by===10?'one place':'two places')+' to the right.',ex:n/by};
+}
+function powy4(t,g){
+  if(t===1)return FACT(g,[['How many lines of symmetry does a square have?',4],['How many lines of symmetry does a rectangle have?',2],['How many lines of symmetry does an equilateral triangle have?',3],['How many lines of symmetry does a regular pentagon have?',5],['How many lines of symmetry does a regular hexagon have?',6]]);
+  if(t===2)return FACT(g,[['How many sides does a quadrilateral have?',4],['How many right angles make a straight line?',2],['How many right angles make a half turn?',2],['How many right angles does a square have?',4],['How many sides does an octagon have?',8]]);
+  const x=ri(g,1,6),y=ri(g,1,6),m=ri(g,2,5),k=pk(g,['right','up']);
+  return{q:'A robot starts at ('+x+', '+y+') on a grid. It moves '+m+' squares '+k+'. What is its new '+(k==='right'?'x':'y')+'-coordinate?',a:(k==='right'?x:y)+m,exp:'Moving '+k+' changes the '+(k==='right'?'x':'y')+'-coordinate. '+(k==='right'?x:y)+' + '+m+' = '+((k==='right'?x:y)+m)+'.',hint:'The first number is how far across (x). The second is how far up (y). Moving '+k+' changes the '+(k==='right'?'first':'second')+' number.',ex:null};
+}
+/* Year 5: powers, factors and primes, percentages as parts of 100, angles at a point */
+function sciy5(t,g){
+  if(t===1){if(g()<.7){const n=ri(g,3,12);return{q:'What is '+n+' squared?',a:n*n,exp:n+' squared is '+n+' '+TIMES+' '+n+' = '+n*n+'.',hint:'Squared means the number multiplied by itself.',ex:n*n}}const n=ri(g,2,5);return{q:'What is '+n+' cubed?',a:n*n*n,exp:n+' cubed is '+n+' '+TIMES+' '+n+' '+TIMES+' '+n+' = '+n*n*n+'.',hint:'Cubed means the number multiplied by itself three times.',ex:n*n*n}}
+  if(t===2){const k=g();if(k<.5){const n=ri(g,12,99),by=pk(g,[10,100,1000]);return{q:ts(n)+' '+TIMES+' '+ts(by)+' = ?',a:n*by,exp:'Each digit moves '+(Math.log10(by))+' place'+(by>10?'s':'')+' to the left: '+ts(n*by)+'.',hint:'Multiplying by '+ts(by)+' adds '+Math.log10(by)+' zero'+(by>10?'s':'')+' to the end.',ex:n*by}}
+    const by=pk(g,[10,100]),d=ri(g,11,99)*by;return{q:ts(d)+' '+DIV+' '+by+' = ?',a:d/by,exp:ts(d)+' '+DIV+' '+by+' = '+d/by,hint:'Dividing by '+by+' takes '+Math.log10(by)+' zero'+(by>10?'s':'')+' off the end.',ex:d/by}}
+  const k=g();
+  if(k<.4){const n=pk(g,[6,8,10,12,15,16,18,20,24,30,36]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return{q:'How many factors does '+n+' have?',a:c,exp:'The factors of '+n+' are '+Array.from({length:n},(_,i)=>i+1).filter(i=>n%i===0).join(', ')+'. That is '+c+' factors.',hint:'Factors are the numbers that divide exactly into '+n+'. Start with 1 and '+n+', then try 2, 3, 4...',ex:c}}
+  if(k<.7){const p=pk(g,[[3,5],[5,7],[7,11],[11,13],[13,17],[17,19]]);return{q:'What is the next prime number after '+p[0]+'?',a:p[1],exp:'The primes go 2, 3, 5, 7, 11, 13, 17, 19. After '+p[0]+' comes '+p[1]+'.',hint:'A prime has exactly two factors: 1 and itself. Try each number after '+p[0]+'.',ex:p[1]}}
+  const m=ri(g,6,15),n=ri(g,4,9);return{q:'What is the '+n+'th multiple of '+m+'?',a:m*n,exp:'The '+n+'th multiple of '+m+' is '+n+' '+TIMES+' '+m+' = '+m*n+'.',hint:'Count in '+m+'s, '+n+' times.',ex:m*n};
+}
+function foody5(t,g){
+  if(t<3)return gFood(3,t,g);
+  const k=g();
+  if(k<.35){const n=ri(g,1,9);return{q:fr(n,10)+' = ?%',a:n*10,exp:fr(n,10)+' = '+fr(n*10,100)+' = '+n*10+'%.',hint:'Percent means out of 100. Make the bottom 100 by multiplying top and bottom by 10.',ex:n*10}}
+  if(k<.7){const f=pk(g,[[1,4,0.25],[3,4,0.75],[1,5,0.2],[2,5,0.4],[3,5,0.6],[4,5,0.8]]);return{q:'Write '+fr(f[0],f[1])+' as a decimal.',a:f[2],exp:fr(f[0],f[1])+' = '+f[2],hint:'Make the bottom number 100 or 10, then read it as a decimal.',ex:f[2]}}
+  const p=pk(g,[10,20,25,30,40,50,60,75]);return{q:'Write '+p+'% as a decimal.',a:p/100,exp:p+'% means '+p+' out of 100, which is '+p/100+'.',hint:'Percent means out of 100. Divide by 100.',ex:p/100};
+}
+function powy5(t,g,seed){
+  if(t===1)return FACT(g,[['How many degrees are in a right angle?',90],['How many degrees are on a straight line?',180],['How many degrees are in a full turn?',360],['How many degrees are in a half turn?',180],['How many degrees are in a quarter turn?',90],['How many right angles make a full turn?',4]]);
+  if(t===2)return fig(g,pk(g,['LINE1','ROUND1']),seed);
+  return fig(g,pk(g,['LINE1','ROUND1','LINE1']),seed);
+}
+function powy2(t,g,seed){if(t===3&&g()<.4)return FACT(g,[['How many right angles make a half turn?',2],['How many right angles make a whole turn?',4],['How many right angles does a square have?',4]]);return gPow(1,t,g,seed)}
+function sciy2(t,g){if(t===1){const s=pk(g,[2,3,5,10]),st=ri(g,0,3),seq=[1,2,3,4].map(i=>s*(i+st));return{q:'What comes next? '+seq.join(', ')+', ?',a:s*(5+st),exp:'The numbers go up in '+s+'s, so '+seq[3]+' + '+s+' = '+s*(5+st)+'.',ex:null}}return gSci(1,t,g)}
+const YCH={o2:{1:o2y1,2:o2y2,4:o2y4},h2o:{1:h2oy1,2:h2oy2,3:h2oy3,4:h2oy4},food:{1:foody1,2:foody2,3:foody3,4:foody4,5:foody5},pow:{1:powy1,2:powy2,3:powy3,4:powy4,5:powy5},sci:{1:sciy1,2:sciy2,3:sciy3,5:sciy5}};
+const mkCH=(id,base)=>(b,t,g,seed)=>{const f=(YCH[id]||{})[YR];return f?f(t,g,seed):base(b,t,g,seed)};
+
+const CH={o2:mkCH('o2',gO2),h2o:mkCH('h2o',gH2O),food:mkCH('food',gFood),pow:mkCH('pow',gPow),sci:mkCH('sci',gSci)};
+function question(band,chore,tier,seed,year){
+  YR=year||band*2-1;const g=mb(hc(seed));
   const o=CH[chore](band,tier,g,seed);o.chore=chore;o.band=band;o.tier=tier;o.hint=o.hint||hintFor(o);return o;
 }
 
@@ -707,17 +848,18 @@ function tShare(g,band,mi,k,P){
   const MH=' You can use the sharing mat below to help.';
   if(k===0){
     let gr,per,rem=0;
-    if(band===1){gr=pk(g,[2,3,4,5]);per=rb(g,1,mi,[[2,5],PD0,PD0])}
-    else if(band===2){gr=ri(g,3,6);per=rb(g,2,mi,[PD0,[3,6],PD0])}
+    if(band===1){gr=YR===1?2:pk(g,[2,5]);per=YR===1?rb(g,1,mi,[[1,5],PD0,PD0]):rb(g,1,mi,[[2,6],PD0,PD0])}
+    else if(band===2){gr=YR===3?pk(g,[2,3,4,5]):ri(g,3,6);per=rb(g,2,mi,[PD0,[3,6],PD0])}
     else{gr=ri(g,4,7);per=rb(g,3,mi,[PD0,PD0,[3,6]]);if(mi>=1)rem=ri(g,1,gr-1)}
     const tot=gr*per+rem,mat={t:'share',tot,gr,hue:P.hA,A:A};
     if(rem&&mi===2)return{q:'The '+A+' have '+tot+' '+it+' to share equally between '+gr+' families. How many are left over?',a:rem,exp:tot+' ÷ '+gr+' = '+per+' remainder '+rem+'. Each family gets '+per+' and '+rem+' are left over.',hint:'Give each family the same number, as many as you can. What is left in the pile?'+MH,mat};
     return{q:'The '+A+' have '+tot+' '+it+' to share equally between '+gr+' families.'+(rem?' Some may be left over.':'')+' How many does each family get?',a:per,exp:tot+' ÷ '+gr+' = '+per+(rem?' remainder '+rem:'')+'. Each family gets '+per+'.',hint:'Sharing equally means dividing. Think: '+gr+' groups of what make '+(rem?'about ':'')+tot+'?'+MH,mat};}
-  if(k===1){const b=rb(g,band,mi,[[3,9],[8,20],[120,400]]),d=rb(g,band,mi,[[1,4],[2,8],[10,60]]),a=b+2*d;
+  if(k===1&&YR===1){const b=ri(g,2,8),d=ri(g,1,5),a=b+d;return{q:'The '+A+' have '+a+' '+it+' and the '+B+' have '+b+'. How many more '+it+' do the '+A+' have?',a:d,exp:a+' '+MINUS+' '+b+' = '+d+'.',hint:'Count on from '+b+' up to '+a+'. How many steps is that?'}}
+  if(k===1){const b=rb(g,band,mi,[[3,9],[8,20],[120,400]]),d=rb(g,band,mi,[YR===2?[1,3]:[1,4],[2,8],[10,60]]),a=b+2*d;
     const o={q:'The '+A+' have '+ts(a)+' '+it+' and the '+B+' have '+ts(b)+'. How many must the '+A+' give to the '+B+' so that both tribes have the same?',a:d,exp:ts(a)+' − '+ts(b)+' = '+ts(2*d)+'. Share that difference between the two tribes: half of '+ts(2*d)+' is '+ts(d)+'.',hint:'Find how many more the '+A+' have. Then share that difference between the two tribes (halve it).'};
     if(a+b<=56){o.mat={t:'eq',a,b,hA:P.hA,hB:P.hB,A:A,B:B};o.hint+=MH}
     return o;}
-  if(band===1){const p=pk(g,[2,5,10]),f=rb(g,1,mi,[[3,8],PD0,PD0]);return{q:'Now every family of the '+A+' needs '+p+' '+it+'. There are '+f+' families. How many '+it+' do they need altogether?',a:p*f,exp:f+' families × '+p+' = '+p*f+'.',hint:'Count in '+p+'s, '+f+' times.'}}
+  if(band===1){const p=pk(g,[2,5,10]),f=YR===1?ri(g,2,4):rb(g,1,mi,[[3,8],PD0,PD0]);return{q:'Now every family of the '+A+' needs '+p+' '+it+'. There are '+f+' families. How many '+it+' do they need altogether?',a:p*f,exp:f+' families × '+p+' = '+p*f+'.',hint:'Count in '+p+'s, '+f+' times.'}}
   if(band===2){const h=rb(g,2,mi,[PD0,[3,6],PD0]),pe=rb(g,2,mi,[PD0,[6,14],PD0]),T=h*pe,bx=ri(g,2,5),pp=Math.floor((T-1)/bx),e=T-bx*pp;
     return{q:'The '+A+' open '+bx+' boxes with '+pp+' '+it+' in each, and find '+e+' more on the floor. They share them all equally between '+h+' families. How many does each family get?',a:pe,exp:bx+' × '+pp+' = '+bx*pp+', plus '+e+' = '+T+'. Then '+T+' ÷ '+h+' = '+pe+'.',hint:'Two steps. First find how many '+it+' there are in total. Then share them equally.'}}
   const h=ri(g,3,8),kk=rb(g,3,mi,[PD0,PD0,[2,6]]),m=h*kk,T=4*m;
@@ -729,8 +871,8 @@ const fMat=(N,d,P)=>(N<=56&&d<=10)?{t:'share',tot:N,gr:d,hue:P.hA,A:P.A,cn:'plat
 const gMat=(r,c,P,u)=>(r<=8&&c<=10)?{t:'grid',r,c,hue:P.hA,u}:undefined;
 function shareQ(g,band,mi,o){
   let gr,per,rem=0;
-  if(band===1){gr=pk(g,[2,3,4,5]);per=rb(g,1,mi,[[2,6],PD0,PD0])}
-  else if(band===2){gr=ri(g,3,6);per=rb(g,2,mi,[PD0,[3,7],PD0])}
+  if(band===1){gr=YR===1?2:pk(g,[2,5]);per=YR===1?rb(g,1,mi,[[1,5],PD0,PD0]):rb(g,1,mi,[[2,6],PD0,PD0])}
+  else if(band===2){gr=YR===3?pk(g,[2,3,4,5]):ri(g,3,6);per=rb(g,2,mi,[PD0,[3,7],PD0])}
   else{gr=ri(g,4,7);per=rb(g,3,mi,[PD0,PD0,[3,6]]);rem=ri(g,1,gr-1)}
   const tot=gr*per+rem,left=rem&&mi===2;
   const mat={t:'share',tot,gr,hue:o.hue,A:o.who,cn:o.cn,cp:o.cp,cont:o.cont,tk:o.tk,pl:o.pl};
@@ -741,14 +883,15 @@ function tMoney(g,band,mi,k,P){
   const it=pk(g,SING),it2=pk(g,SING.filter(x=>x!==it));
   if(k===0){
     if(mi===1)return shareQ(g,band,mi,{who:P.A,it:'coins',cn:'purse',cp:'purses',cont:'purse',tk:'coin',pl:'Coins',hue:P.hA});
-    if(band===1){const p=pk(g,[2,5,10]),n=rb(g,1,mi,[[2,5],PD0,PD0]);return{q:'A '+it+' costs '+p+'p. How many pence do '+n+' '+pl(it)+' cost?',a:p*n,exp:n+' × '+p+'p = '+p*n+'p.',hint:'Count in '+p+'s, '+n+' times.'}}
+    if(band===1){const p=pk(g,[2,5,10]),n=YR===1?ri(g,2,3):rb(g,1,mi,[[2,5],PD0,PD0]);return{q:'A '+it+' costs '+p+'p. How many pence do '+n+' '+pl(it)+' cost?',a:p*n,exp:n+' × '+p+'p = '+p*n+'p.',hint:'Count in '+p+'s, '+n+' times.'}}
     if(band===2){const p=5*rb(g,2,mi,[PD0,[4,19],PD0]),n=rb(g,2,mi,[PD0,[2,6],PD0]);return{q:'A '+it+' costs '+p+'p. How many pence do '+n+' '+pl(it)+' cost?',a:p*n,exp:n+' × '+p+'p = '+p*n+'p.',hint:'Multiply the price by '+n+'. Split '+p+' into tens and ones if it helps.'}}
     const p=rb(g,3,mi,[PD0,PD0,[110,395]]),n=rb(g,3,mi,[PD0,PD0,[3,8]]);return{q:'A '+it+' costs '+gbp(p)+'. How much do '+n+' '+pl(it)+' cost? Give your answer in pounds, like 4.50.',a:p*n/100,exp:gbp(p)+' × '+n+' = '+gbp(p*n)+'.',hint:'Work in pence first: '+p+' × '+n+'. Then change back to pounds.'};}
   if(k===1){
+    if(band===1&&YR===2){const pay=pk(g,[20,50]),c=pay===20?ri(g,6,19):ri(g,21,49);return{q:'You pay with a '+pay+'p coin for a '+it+' that costs '+c+'p. How many pence change do you get?',a:pay-c,exp:pay+'p − '+c+'p = '+(pay-c)+'p.',hint:'Count up from '+c+'p to '+pay+'p.'}}
     if(band===1){const c=rb(g,1,mi,[[2,9],PD0,PD0]);return{q:'You pay with a 10p coin for a '+it+' that costs '+c+'p. How many pence change do you get?',a:10-c,exp:'10p − '+c+'p = '+(10-c)+'p.',hint:'Count up from '+c+' to 10.'}}
     if(band===2){const c=rb(g,2,mi,[PD0,[35,95],PD0]);return{q:'You pay with a £1 coin for a '+it+' that costs '+c+'p. How many pence change do you get?',a:100-c,exp:'£1 is 100p. 100p − '+c+'p = '+(100-c)+'p.',hint:'£1 is 100p. Count up from '+c+' to 100.'}}
     const pay=pk(g,[5,10,20]),c=ri(g,110,pay*100-100),ch=(pay*100-c)/100;return{q:'You pay with £'+pay+' for a '+it+' that costs '+gbp(c)+'. How much change do you get? Give your answer in pounds, like 2.35.',a:ch,exp:'£'+pay+' − '+gbp(c)+' = '+gbp(pay*100-c)+'.',hint:'Count up from '+gbp(c)+' to £'+pay+', or take it away in pence.'};}
-  if(band===1){const a=ri(g,2,9),b=ri(g,2,9);return{q:'A '+it+' costs '+a+'p and a '+it2+' costs '+b+'p. How many pence do they cost together?',a:a+b,exp:a+'p + '+b+'p = '+(a+b)+'p.',hint:'Add the two prices.'}}
+  if(band===1){const a=YR===2?ri(g,10,40):ri(g,2,9),b=YR===2?ri(g,10,40):ri(g,2,9);return{q:'A '+it+' costs '+a+'p and a '+it2+' costs '+b+'p. How many pence do they cost together?',a:a+b,exp:a+'p + '+b+'p = '+(a+b)+'p.',hint:'Add the two prices.'}}
   if(band===2){const a=rb(g,2,mi,[PD0,[20,45],PD0]),b=ri(g,15,45),pay=100;return{q:'You buy a '+it+' for '+a+'p and a '+it2+' for '+b+'p. You pay with a £1 coin. How many pence change do you get?',a:100-a-b,exp:a+'p + '+b+'p = '+(a+b)+'p. 100p − '+(a+b)+'p = '+(100-a-b)+'p.',hint:'Two steps. Add the two prices first, then take the total from 100p.'}}
   const x=ri(g,110,350),n=ri(g,2,4),y=ri(g,150,450),tot=x*n+y;return{q:'You buy '+n+' '+pl(it)+' at '+gbp(x)+' each and a '+it2+' for '+gbp(y)+'. You pay with £20. How much change do you get? Give your answer in pounds.',a:(2000-tot)/100,exp:n+' × '+gbp(x)+' = '+gbp(x*n)+'. Plus '+gbp(y)+' = '+gbp(tot)+'. £20 − '+gbp(tot)+' = '+gbp(2000-tot)+'.',hint:'Three steps. Find the cost of the '+pl(it)+', add the '+it2+', then take the total from £20.'};
 }
@@ -758,7 +901,8 @@ function tTime(g,band,mi,k,P){
     if(band===2){const d=5*rb(g,2,mi,[PD0,[1,11],PD0]),H=ri(g,2,10),m1=5*ri(g,0,Math.floor((59-d)/5));return withMat({q:'A show starts at '+hh(H,m1)+' and ends at '+hh(H,m1+d)+'. How many minutes does it last?',a:d,exp:'From '+hh(H,m1)+' to '+hh(H,m1+d)+' is '+d+' minutes.',hint:'Count on in 5s from the start time to the end time.'},{t:'clock',mode:'dur',h:H,m:m1,tgt:hh(H,m1+d),end:H*60+m1+d,steps:[5,15,60]})}
     const tot=5*rb(g,3,mi,[PD0,PD0,[7,34]]),h1=ri(g,9,20),m1=5*ri(g,0,11),e=h1*60+m1+tot;return withMat({q:'A rocket leaves at '+hh(h1,m1)+' and lands at '+hh(Math.floor(e/60),e%60)+'. How many minutes is the flight?',a:tot,exp:'From '+hh(h1,m1)+' to '+hh(Math.floor(e/60),e%60)+' is '+tot+' minutes.',hint:'Count up to the next whole hour first, then add the rest.'},{t:'clock',mode:'dur',h:h1,m:m1,tgt:hh(Math.floor(e/60),e%60),end:e,steps:[5,15,60]});}
   if(k===1){
-    if(band===1){const w=rb(g,1,mi,[[2,4],PD0,PD0]);return{q:'How many days are there in '+w+' weeks?',a:7*w,exp:'A week has 7 days. '+w+' × 7 = '+7*w+'.',hint:'There are 7 days in a week. Count in 7s.'}}
+    if(band===1&&YR===1){const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],s=ri(g,0,2),n=ri(g,2,4);return{q:'Today is '+D[s]+'. How many days until '+D[s+n]+'?',a:n,exp:'Count on from '+D[s]+': '+Array.from({length:n},(_,i)=>D[s+i+1]).join(', ')+'. That is '+n+' days.',hint:'Count on one day at a time, starting with tomorrow.'}}
+    if(band===1){const f=pk(g,[['How many minutes are there in half an hour?',30,'Half of 60 minutes is 30 minutes.'],['How many minutes are there in a quarter of an hour?',15,'A quarter of 60 minutes is 15 minutes.'],['How many hours are there in one day?',24,'There are 24 hours in one day.'],['How many days are there in 2 weeks?',14,'A week has 7 days. 7 + 7 = 14.'],['How many minutes are there in 1 hour?',60,'There are 60 minutes in 1 hour.']]),o=f;return{q:o[0],a:o[1],exp:o[2],hint:'Think about a clock face. The minute hand goes all the way round in 1 hour.'}}
     if(band===2){const h=rb(g,2,mi,[PD0,[2,6],PD0]);return{q:'How many minutes are there in '+h+' hours?',a:60*h,exp:'1 hour is 60 minutes. '+h+' × 60 = '+60*h+'.',hint:'There are 60 minutes in 1 hour. Multiply by '+h+'.'}}
     const h=rb(g,3,mi,[PD0,PD0,[1,4]]),m=5*ri(g,1,11);return{q:'A trip takes '+h+' hour'+(h>1?'s':'')+' and '+m+' minutes. How many minutes is that altogether?',a:60*h+m,exp:h+' × 60 = '+60*h+', plus '+m+' = '+(60*h+m)+' minutes.',hint:'Change the hours to minutes, then add the extra minutes.'};}
   if(band===1){const p=pk(g,[2,5,10]),s=rb(g,1,mi,[[2,6],PD0,PD0]);return{q:'The big clock ticks '+p+' times every second. How many ticks in '+s+' seconds?',a:p*s,exp:s+' × '+p+' = '+p*s+' ticks.',hint:'Count in '+p+'s, '+s+' times.'}}
@@ -767,15 +911,16 @@ function tTime(g,band,mi,k,P){
 }
 function tShape(g,band,mi,k,P){
   if(k===0){
-    if(band===1){const s=pk(g,[['triangles',3],['squares',4]]),n=rb(g,1,mi,[[2,5],PD0,PD0]);return{q:'How many sides do '+n+' '+s[0]+' have altogether?',a:s[1]*n,exp:'Each has '+s[1]+' sides. '+n+' × '+s[1]+' = '+n*s[1]+'.',hint:'Count how many sides one shape has. Then count in that number, '+n+' times.'}}
+    if(band===1){const s=pk(g,[['triangles',3],['squares',4]]),n=YR===1?ri(g,2,3):rb(g,1,mi,[[2,5],PD0,PD0]);return{q:'How many sides do '+n+' '+s[0]+' have altogether?',a:s[1]*n,exp:'Each has '+s[1]+' sides. '+n+' × '+s[1]+' = '+n*s[1]+'.',hint:'Count how many sides one shape has. Then count in that number, '+n+' times.'}}
     if(band===2){const L=rb(g,2,mi,[PD0,[4,15],PD0]),W=ri(g,2,L-1);return{q:'A fence goes all the way round a rectangular field '+L+' m long and '+W+' m wide. How many metres of fence are needed?',a:2*(L+W),exp:L+' + '+W+' + '+L+' + '+W+' = '+2*(L+W)+' m.',hint:'Perimeter is the distance all the way round. A rectangle has two long sides and two short sides.'}}
     const L=rb(g,3,mi,[PD0,PD0,[4,20]]),W=ri(g,3,12);return{q:'A garden is '+L+' m long and '+W+' m wide. What is its area in square metres?',a:L*W,exp:L+' × '+W+' = '+L*W+' square metres.',hint:'Area of a rectangle = length × width.'};}
   if(k===1){
-    if(band===1){const L=rb(g,1,mi,[[4,9],PD0,PD0]),W=ri(g,2,L-1);return{q:'A rectangle has 2 long sides of '+L+' cm and 2 short sides of '+W+' cm. How many cm is it all the way round?',a:2*L+2*W,exp:L+' + '+L+' + '+W+' + '+W+' = '+(2*L+2*W)+' cm.',hint:'Add up all four sides.'}}
+    if(band===1){const S2=YR===1?[['triangle',3],['square',4],['rectangle',4]]:[['triangle',3],['square',4],['pentagon',5],['hexagon',6],['octagon',8]],a=pk(g,S2),b=pk(g,S2),w=pk(g,['sides','corners']);return{q:art(a[0]).replace(/^./,c=>c.toUpperCase())+' '+a[0]+' and '+art(b[0])+' '+b[0]+'. How many '+w+' do they have altogether?',a:a[1]+b[1],exp:a[1]+' + '+b[1]+' = '+(a[1]+b[1])+'.',hint:'Count the '+w+' on each shape, then add.'}}
+  if(false){const L=rb(g,1,mi,[[4,9],PD0,PD0]),W=ri(g,2,L-1);return{q:'A rectangle has 2 long sides of '+L+' cm and 2 short sides of '+W+' cm. How many cm is it all the way round?',a:2*L+2*W,exp:L+' + '+L+' + '+W+' + '+W+' = '+(2*L+2*W)+' cm.',hint:'Add up all four sides.'}}
     if(band===2){if(mi<2){const s=rb(g,2,mi,[PD0,[3,12],PD0]);return{q:'A square pen has sides of '+s+' m. How many metres is the perimeter?',a:4*s,exp:'4 × '+s+' = '+4*s+' m.',hint:'A square has 4 equal sides.'}}
       const s=ri(g,4,15);return{q:'A square field has a perimeter of '+4*s+' m. How long is one side?',a:s,exp:'4 equal sides. '+4*s+' ÷ 4 = '+s+' m.',hint:'A square has 4 equal sides. Divide the perimeter by 4.'}}
     const a=ri(g,3,9),b=rb(g,3,mi,[PD0,PD0,[2,6]]),c=ri(g,2,6),d=ri(g,2,6);return{q:'An L-shaped room is made from a rectangle '+a+' m by '+b+' m and a rectangle '+c+' m by '+d+' m. What is the total area in square metres?',a:a*b+c*d,exp:a+' × '+b+' = '+a*b+'. '+c+' × '+d+' = '+c*d+'. Together: '+(a*b+c*d)+'.',hint:'Find the area of each rectangle, then add the two areas.'};}
-  if(band===1){const r=rb(g,1,mi,[[2,5],PD0,PD0]),c=ri(g,2,6);return withMat({q:'The floor has '+r+' rows of '+c+' tiles. How many tiles are there altogether?',a:r*c,exp:r+' × '+c+' = '+r*c+' tiles.',hint:'Count in '+c+'s, '+r+' times.'},gMat(r,c,P,'tiles'))}
+  if(band===1){const r=YR===1?ri(g,2,3):rb(g,1,mi,[[2,5],PD0,PD0]),c=YR===1?pk(g,[2,5]):pk(g,[2,5,10]);return withMat({q:'The floor has '+r+' rows of '+c+' tiles. How many tiles are there altogether?',a:r*c,exp:r+' × '+c+' = '+r*c+' tiles.',hint:'Count in '+c+'s, '+r+' times.'},gMat(r,c,P,'tiles'))}
   if(band===2){const L=rb(g,2,mi,[PD0,[3,9],PD0]),W=ri(g,2,6);return withMat({q:'A postcard is '+L+' cm long and '+W+' cm wide. What is its area in square centimetres?',a:L*W,exp:L+' × '+W+' = '+L*W+' square cm.',hint:'Area of a rectangle = length × width.'},gMat(W,L,P,'squares'))}
   if(mi<2){const L=rb(g,3,mi,[PD0,PD0,[6,14]]),W=ri(g,4,12);return{q:'A floor has an area of '+L*W+' square metres and is '+L+' m long. How wide is it in metres?',a:W,exp:L*W+' ÷ '+L+' = '+W+' m.',hint:'Area = length × width, so width = area ÷ length.'}}
   const b=2*ri(g,3,10),h=ri(g,4,12);return{q:'A triangular sail has a base of '+b+' m and a height of '+h+' m. What is its area in square metres?',a:b*h/2,exp:'Area of a triangle = base × height ÷ 2 = '+b+' × '+h+' ÷ 2 = '+b*h/2+'.',hint:'Multiply the base by the height, then halve it.'};
@@ -790,22 +935,23 @@ function tBake(g,band,mi,k,P){
     if(band===2){const d=pk(g,[3,4,5,8,10]),n=ri(g,1,d-1),N=d*rb(g,2,mi,[PD0,[2,9],PD0]);return withMat({q:'The '+P.A+' bake '+N+' biscuits. They sell '+fr(n,d)+' of them. How many do they sell?',a:n*N/d,exp:N+' ÷ '+d+' = '+N/d+(n>1?', then '+TIMES+' '+n+' = '+n*N/d:'')+'.',hint:'Divide '+N+' by '+d+' to find one equal part'+(n>1?', then multiply by '+n:'')+'.'},fMat(N,d,P))}
     if(mi<2){const d=pk(g,[4,5,6,8,10,12]),n=ri(g,2,d-1),N=d*rb(g,3,mi,[PD0,PD0,[6,20]]);return withMat({q:'The '+P.A+' bake '+N+' cakes. They sell '+fr(n,d)+' of them. How many do they sell?',a:n*N/d,exp:N+' ÷ '+d+' = '+N/d+', then × '+n+' = '+n*N/d+'.',hint:'Divide '+N+' by '+d+' to find one equal part, then multiply by '+n+'.'},fMat(N,d,P))}
     const p=pk(g,[10,20,25,50,75]),N=20*ri(g,3,12);return{q:'The '+P.A+' bake '+N+' cakes and sell '+p+'% of them. How many cakes do they sell?',a:p*N/100,exp:p+'% of '+N+' = '+p+' ÷ 100 × '+N+' = '+p*N/100+'.',hint:'10% is dividing by 10. 50% is half. 25% is a quarter. Build the percentage from these.'};}
-  if(band===1){const c=rb(g,1,mi,[[2,6],PD0,PD0]);return{q:'Each cake is cut into 4 slices. How many slices are there in '+c+' cakes?',a:4*c,exp:c+' × 4 = '+4*c+' slices.',hint:'Count in 4s, '+c+' times.'}}
+  if(band===1&&YR===1){const N=4*ri(g,1,5);return withMat({q:'The '+P.B+' have '+N+' biscuits and eat a quarter of them. How many biscuits do they eat?',a:N/4,exp:'A quarter of '+N+' is '+N+' '+DIV+' 4 = '+N/4+'.',hint:'A quarter means share into 4 equal groups. Find one group.'},fMat(N,4,P))}
+  if(band===1){const k2=g();if(k2<.5){const c=ri(g,2,6),e=pk(g,[2,5]);return{q:'Each cake has '+e+' candles. How many candles are there on '+c+' cakes?',a:e*c,exp:c+' × '+e+' = '+e*c+' candles.',hint:'Count in '+e+'s, '+c+' times.'}}const N=3*ri(g,2,6);return withMat({q:'A pie has '+N+' apples. A third of the apples are green. How many green apples are there?',a:N/3,exp:'A third of '+N+' is '+N+' '+DIV+' 3 = '+N/3+'.',hint:'A third means share into 3 equal groups. Find one group.'},fMat(N,3,P))}
   if(band===2){const d=pk(g,[4,5,8,10]),n=ri(g,1,d-1),N=d*rb(g,2,mi,[PD0,[2,6],PD0]);return withMat({q:'There are '+N+' biscuits. The '+P.B+' eat '+fr(n,d)+' of them. How many biscuits are left?',a:N-n*N/d,exp:N+' ÷ '+d+' = '+N/d+', × '+n+' = '+n*N/d+' eaten. '+N+' − '+n*N/d+' = '+(N-n*N/d)+' left.',hint:'Find how many are eaten first. Then take that away from the total.'},fMat(N,d,P))}
   const b=rb(g,3,mi,[PD0,PD0,[2,6]]);return{q:'A recipe uses '+fr(3,4)+' of a cup of sugar. How many quarter-cups of sugar do you need for '+b+' batches?',a:3*b,exp:fr(3,4)+' is 3 quarter-cups. '+b+' × 3 = '+3*b+' quarter-cups.',hint:'One batch is 3 quarter-cups. Multiply by the number of batches.'};
 }
 function tMeasure(g,band,mi,k,P){
   if(k===0){
-    if(band===1){const L=pk(g,[2,5,10]),n=rb(g,1,mi,[[2,6],PD0,PD0]);return withMat({q:'One ribbon is '+L+' cm long. How many cm are '+n+' ribbons?',a:L*n,exp:n+' × '+L+' = '+L*n+' cm.',hint:'Count in '+L+'s, '+n+' times.'},{t:'ruler',mode:'add',per:L,max:L*6,n:n})}
+    if(band===1){const L=pk(g,[2,5,10]),n=YR===1?ri(g,2,4):rb(g,1,mi,[[2,6],PD0,PD0]);return withMat({q:'One ribbon is '+L+' cm long. How many cm are '+n+' ribbons?',a:L*n,exp:n+' × '+L+' = '+L*n+' cm.',hint:'Count in '+L+'s, '+n+' times.'},{t:'ruler',mode:'add',per:L,max:L*6,n:n})}
     if(band===2){const v=ri(g,2,9);if(mi===0)return{q:'How many centimetres are there in '+v+' metres?',a:100*v,exp:'1 m = 100 cm. '+v+' × 100 = '+100*v+'.',hint:'There are 100 cm in 1 m.'};if(mi===1)return{q:'How many grams are there in '+v+' kilograms?',a:1000*v,exp:'1 kg = 1000 g. '+v+' × 1000 = '+1000*v+'.',hint:'There are 1000 g in 1 kg.'};return{q:'How many millilitres are there in '+v+' litres?',a:1000*v,exp:'1 l = 1000 ml. '+v+' × 1000 = '+1000*v+'.',hint:'There are 1000 ml in 1 litre.'}}
     if(mi===0){const c=10*ri(g,11,99);return{q:'How many metres is '+c+' cm? Give your answer as a decimal.',a:c/100,exp:c+' ÷ 100 = '+c/100+' m.',hint:'There are 100 cm in 1 m. Divide by 100.'}}
     if(mi===1){const gg=100*ri(g,11,99);return{q:'How many kilograms is '+ts(gg)+' g? Give your answer as a decimal.',a:gg/1000,exp:ts(gg)+' ÷ 1000 = '+gg/1000+' kg.',hint:'There are 1000 g in 1 kg. Divide by 1000.'}}
     const l=pk(g,[0.5,1.5,2.5,3.5,4.5]);return{q:'How many millilitres are in '+l+' litres?',a:Math.round(l*1000),exp:l+' × 1000 = '+ts(Math.round(l*1000))+' ml.',hint:'There are 1000 ml in 1 litre. Multiply by 1000.'};}
   if(k===1){
-    if(band===1){const a=rb(g,1,mi,[[10,20],PD0,PD0]),b=ri(g,3,a-2);return withMat({q:'A rod is '+a+' cm long. A piece '+b+' cm long is cut off. How many cm are left?',a:a-b,exp:a+' − '+b+' = '+(a-b)+' cm.',hint:'Take the piece away from the whole rod.'},{t:'ruler',mode:'cut',len:a,cut:b})}
+    if(band===1){const a=YR===1?rb(g,1,mi,[[10,20],PD0,PD0]):rb(g,1,mi,[[20,50],PD0,PD0]),b=ri(g,3,a-2);return withMat({q:'A rod is '+a+' cm long. A piece '+b+' cm long is cut off. How many cm are left?',a:a-b,exp:a+' − '+b+' = '+(a-b)+' cm.',hint:'Take the piece away from the whole rod.'},{t:'ruler',mode:'cut',len:a,cut:b})}
     if(band===2){const m=rb(g,2,mi,[PD0,[2,5],PD0]),c=10*ri(g,1,m*10-5);return{q:'A rope is '+m+' m long. '+c+' cm is cut off. How many cm are left?',a:m*100-c,exp:m+' m = '+m*100+' cm. '+m*100+' − '+c+' = '+(m*100-c)+' cm.',hint:'Change the metres to centimetres first, then subtract.'}}
     const kg=pk(g,[1.5,2.5,3,3.5]),gg=50*ri(g,2,18);return{q:'A sack holds '+kg+' kg of rocks. '+gg+' g is poured out. How many grams are left?',a:Math.round(kg*1000)-gg,exp:kg+' kg = '+ts(Math.round(kg*1000))+' g. '+ts(Math.round(kg*1000))+' − '+gg+' = '+ts(Math.round(kg*1000)-gg)+' g.',hint:'Change the kilograms to grams first, then subtract.'};}
-  if(band===1){const w=pk(g,[2,5,10]),n=rb(g,1,mi,[[2,6],PD0,PD0]);return{q:'Each box weighs '+w+' kg. How many kg do '+n+' boxes weigh?',a:w*n,exp:n+' × '+w+' = '+w*n+' kg.',hint:'Count in '+w+'s, '+n+' times.'}}
+  if(band===1){const w=pk(g,[2,5,10]),n=YR===1?ri(g,2,3):rb(g,1,mi,[[2,6],PD0,PD0]);return{q:'Each box weighs '+w+' kg. How many kg do '+n+' boxes weigh?',a:w*n,exp:n+' × '+w+' = '+w*n+' kg.',hint:'Count in '+w+'s, '+n+' times.'}}
   if(band===2){const ml=pk(g,[200,250,300,500]),n=rb(g,2,mi,[PD0,[2,6],PD0]);return withMat({q:'A bottle holds '+ml+' ml. How many ml are in '+n+' bottles?',a:ml*n,exp:n+' × '+ml+' = '+ml*n+' ml.',hint:'Multiply the amount in one bottle by '+n+'.'},{t:'jug',per:ml})}
   const c=pk(g,[250,200,500,125]),cups=rb(g,3,mi,[PD0,PD0,[8,30]]),l=cups*c/1000;return{q:'A tank holds '+l+' litres. Each cup holds '+c+' ml. How many cups does it take to fill the tank?',a:cups,exp:l+' litres = '+ts(Math.round(l*1000))+' ml. '+ts(Math.round(l*1000))+' ÷ '+c+' = '+cups+' cups.',hint:'Change the litres to millilitres first, then divide by the size of one cup.'};
 }
@@ -817,7 +963,8 @@ function tPattern(g,band,mi,k,P){
     if(mi===1){const st=ri(g,2,6),seq=[st,2*st,4*st,8*st];return withMat({q:'The lights flash in a pattern: '+seq.join(', ')+', ... What number comes next?',a:16*st,exp:'Each number is double the one before. '+seq[3]+' × 2 = '+16*st+'.',hint:'Check what you multiply each number by to get the next one.'},{t:'seq',seq:seq})}
     const s=pk(g,[6,7,8,9,11]),st=ri(g,60,120),seq=[0,1,2,3].map(i=>st-s*i);return withMat({q:'The lights flash in a pattern: '+seq.join(', ')+', ... What number comes next?',a:st-4*s,exp:'The pattern goes down in '+s+'s. '+seq[3]+' − '+s+' = '+(st-4*s)+'.',hint:'Look at the jump between each pair of numbers. It goes down.'},{t:'seq',seq:seq});}
   if(k===1){
-    if(band===1){const s=pk(g,[2,5,10]),n=rb(g,1,mi,[[6,9],PD0,PD0]);return{q:'A pattern counts up in '+s+'s: '+s+', '+2*s+', '+3*s+', and so on. What is the '+n+'th number in the pattern?',a:s*n,exp:'The '+n+'th number is '+n+' × '+s+' = '+s*n+'.',hint:'The 1st number is '+s+'. The 2nd is 2 × '+s+'. What is the '+n+'th?'}}
+    if(band===1&&YR===1){const s=pk(g,[2,5,10]),st=s*ri(g,6,9)+(s===2?4:0),seq=[0,1,2,3].map(i=>st-s*i);return{q:'The lights count back: '+seq.join(', ')+', ... What number comes next?',a:st-4*s,exp:'The numbers go down in '+s+'s. '+seq[3]+' '+MINUS+' '+s+' = '+(st-4*s)+'.',hint:'Look at the jump between the numbers. This time they go DOWN.'}}
+    if(band===1){const s=pk(g,[2,3,5,10]),n=ri(g,4,8);return{q:'A pattern counts up in '+s+'s: '+s+', '+2*s+', '+3*s+', and so on. What is the '+n+'th number in the pattern?',a:s*n,exp:'The '+n+'th number is '+n+' × '+s+' = '+s*n+'.',hint:'The 1st number is '+s+'. The 2nd is 2 × '+s+'. What is the '+n+'th?'}}
     if(band===2){const a=ri(g,2,12),d=pk(g,[3,4,5,6,7]),n=rb(g,2,mi,[PD0,[5,9],PD0]);return{q:'A pattern starts at '+a+' and adds '+d+' each time. What is the '+n+'th number?',a:a+d*(n-1),exp:'Add '+d+' a total of '+(n-1)+' times. '+a+' + '+d*(n-1)+' = '+(a+d*(n-1))+'.',hint:'The 1st number is '+a+'. To reach the '+n+'th, you add '+d+' a total of '+(n-1)+' times.'}}
     const m=pk(g,[3,4,5,6]),c=ri(g,1,9),n=rb(g,3,mi,[PD0,PD0,[5,12]]);return{q:'The rule for a pattern is: multiply the position number by '+m+', then add '+c+'. What is the '+n+'th number?',a:m*n+c,exp:n+' × '+m+' = '+m*n+', plus '+c+' = '+(m*n+c)+'.',hint:'Put the position number into the rule: multiply, then add.'};}
   if(band===1){const n=2*rb(g,1,mi,[[3,7],PD0,PD0]);return withMat({q:'The lights go red, blue, red, blue... In a row of '+n+' lights, how many are blue?',a:n/2,exp:'Every second light is blue. Half of '+n+' is '+n/2+'.',hint:'Half the lights are blue.'},{t:'lights',n:n})}
@@ -825,12 +972,12 @@ function tPattern(g,band,mi,k,P){
   const st=ri(g,2,5),n=rb(g,3,mi,[PD0,PD0,[4,6]]);return{q:'On day 1 the Polkas collect '+st+' stars. Each day they collect double the day before. How many stars on day '+n+'?',a:st*Math.pow(2,n-1),exp:'Double each day, '+(n-1)+' times: '+st+' × '+Math.pow(2,n-1)+' = '+st*Math.pow(2,n-1)+'.',hint:'Keep doubling: day 1, then day 2, then day 3...'};
 }
 const TMPL={share:tShare,money:tMoney,time:tTime,shape:tShape,bake:tBake,measure:tMeasure,pattern:tPattern};
-function mission(P,mi,band,seed){
-  const g=mb(hc('mis|'+seed+'|'+P.id+'|'+mi+'|'+band)),qs=[];
+function mission(P,mi,band,seed,year){
+  YR=year||band*2-1;const g=mb(hc('mis|'+seed+'|'+P.id+'|'+mi+'|'+band+'|'+YR)),qs=[];
   const mix=P.theme==='mix',ths=Object.keys(TMPL);
   for(let k=0;k<3;k++){
     const th=mix?pk(g,ths):P.theme,o=TMPL[th](g,band,mi,k,P);
-    o.ch=mix?'Council puzzle '+(k+1):THEMES[th][k];o.chn=k+1;o.hint=o.hint||hintFor(o);qs.push(o);
+    o.th=th;o.ch=mix?'Council puzzle '+(k+1):THEMES[th][k];o.chn=k+1;o.hint=o.hint||hintFor(o);qs.push(o);
   }
   return{P,A:P.A,B:P.B,hA:P.hA,hB:P.hB,item:P.item,qs,theme:P.theme,mood:P.theme==='share'?'cross':'worry',title:MTITLE[mi],intro:P.story};
 }
@@ -858,11 +1005,16 @@ const ICO={
  sci:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 4h8v10l9 17a3 3 0 0 1-2.6 4.5H9.6A3 3 0 0 1 7 31l9-17Z" fill="#efe6ff" stroke="'+NAVY+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 27h18l3.5 6.5a1.5 1.5 0 0 1-1.3 2H8.8a1.5 1.5 0 0 1-1.3-2Z" fill="#8b5cf6"/></svg>'
 };
 const BANDS={1:'Years 1–2',2:'Years 3–4',3:'Years 5–6'};
+const TOPICS={add:'Adding and taking away',times:'Times tables and dividing',frac:'Fractions',shape:'Shapes and angles',num:'Number patterns',money:'Money',time:'Time',measure:'Measures',share:'Sharing fairly'};
+const CHORETOPIC={o2:'add',h2o:'times',food:'frac',pow:'shape',sci:'num'};
+const THEMETOPIC={share:'share',money:'money',time:'time',shape:'shape',bake:'frac',measure:'measure',pattern:'num'};
+const QUICK=[12,15,25];
 const dstr=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
-const fresh=()=>({v:2,ship:'',cap:'',band:2,pl:{1:{v:1,m:[0,0,0]}},here:1,dev:false,storied:false,fuel:0,dust:0,res:{o2:70,h2o:70,food:70,pow:70,sci:70},lvl:{o2:1,h2o:1,food:1,pow:1,sci:1},crew:8,ts:Date.now(),day:{date:dstr(),done:{},shifts:{},bonus:false},streak:0,full:'',guided:false,ready:false});
+const fresh=()=>({v:2,ship:'',cap:'',band:2,year:3,stats:{},focus:'',focusN:0,badges:{},pl:{1:{v:1,m:[0,0,0]}},here:1,dev:false,storied:false,fuel:0,dust:0,res:{o2:70,h2o:70,food:70,pow:70,sci:70},lvl:{o2:1,h2o:1,food:1,pow:1,sci:1},crew:8,ts:Date.now(),day:{date:dstr(),done:{},shifts:{},bonus:false},streak:0,full:'',guided:false,ready:false});
 let S=fresh(),V={view:'ship',tab:'ship',away:0,reveal:null,warp:false,settings:false,reset:false,guide:null};
-function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2){S=Object.assign(fresh(),o);S.crew=8;return}}
+function load(){load0();if(!S.year)S.year=(S.band||2)*2-1;S.band=Math.ceil(S.year/2)}
+function load0(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2){S=Object.assign(fresh(),o);S.crew=8;return}}
   r=localStorage.getItem(OLDKEY);if(r){const o=JSON.parse(r);if(o&&o.v===1){S=fresh();['ship','cap','band','fuel','dust','res','lvl','crew','ts','day','streak','full','ready','guided'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});S.crew=8}}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function rollDay(){if(S.day.date!==dstr())S.day={date:dstr(),done:{},shifts:{},bonus:false}}
@@ -1078,6 +1230,7 @@ function shipView(){
   const mood=moodNow();
   let h='<div class="wrap"><div class="hud"><div class="chip" aria-label="Stardust"><span class="st">★</span>'+S.dust+'</div><div class="chip">Streak '+streak()+'</div><span class="sp"></span><button class="ic" data-act="guide" aria-label="How to play">?</button><button class="ic" data-act="settings" aria-label="Settings">⚙</button></div>';
   if(V.away)h+='<div class="tip away"><b>Welcome back, Captain!</b> While you were away the ship used up some supplies. Tap a glowing computer to top the meters up again.<div style="margin-top:8px"><button class="btn small" data-act="awayok">OK</button></div></div>';
+  if(S.focus)h+='<div class="tip"><b>⚡ Booster:</b> '+TOPICS[S.focus]+' chores and missions give <b>double stardust</b> until you have got the hang of it.</div>';
   h+='<div class="ship">'+NOSE+'<div class="hull">'+bridgeH()+CHORES.map(c=>roomH(c,mood)).join('')+qrtH(mood)+'</div>'+ENG+'</div></div>';
   return h;
 }
@@ -1085,6 +1238,30 @@ function upView(){
   let h='<div class="wrap"><div class="hud"><div class="chip"><span class="st">★</span>'+S.dust+'</div><span class="sp"></span></div><h2 style="margin:6px 0">Upgrades</h2><p class="mut sm" style="margin:0 0 6px">Spend stardust to level up rooms. Higher levels fill the meter faster.</p><div class="card">';
   h+=CHORES.map(c=>{const l=S.lvl[c],cost=LVCOST[l];return '<div class="row">'+ICO[c]+'<div class="tx"><b>'+ROOMS[c].n+'</b><span class="sm">Level '+l+(cost?'':' (max)')+'</span></div>'+(cost?'<button class="btn small '+(S.dust>=cost?'good':'sec')+'" data-act="buylv" data-c="'+c+'" '+(S.dust>=cost?'':'disabled')+'>★ '+cost+'</button>':'<span class="badge ok">Max</span>')+'</div>'}).join('');
   h+='</div><div class="card"><b>Your crew</b><span class="sm" style="display:block;margin:2px 0 6px;color:#4a5088">All 8 are on board. Tap one to say hello!</span><div class="roster">'+CN.map((n,i)=>'<button class="rost" data-act="crew" data-i="'+i+'" aria-label="Talk to '+n+'">'+crewSVG(i,moodNow()==='sleepy'?'sleepy':'happy',54)+'<b>'+n+'</b></button>').join('')+'</div></div></div>';
+  return h;
+}
+function logView(){
+  const tps=Object.keys(TOPICS),tot=tps.reduce((a,t)=>a+((S.stats[t]||{}).n||0),0),base=QUICK[S.band-1];
+  const rows=tps.map(tp=>{const st=S.stats[tp],n=st?st.r.length:0,a=n?topicAcc(tp,24):null;return{tp,st,n,a}});
+  const rated=rows.filter(r=>r.n>=5),best=rated.slice().sort((x,y)=>y.a-x.a)[0],weak=rated.filter(r=>r.a<.7).sort((x,y)=>x.a-y.a)[0];
+  let h='<div class="wrap"><div class="hud"><div class="chip"><span class="st">★</span>'+S.dust+'</div><span class="sp"></span></div><h2 style="margin:6px 0">Captain’s log</h2><p class="mut sm" style="margin:0 0 6px">'+esc(S.cap||'Captain')+', Year '+S.year+'. Based on your most recent answers on this device.</p>';
+  h+='<div class="card"><b>How you are doing</b><p style="margin:6px 0 0">';
+  if(tot<12)h+='You have answered '+tot+' question'+(tot===1?'':'s')+' so far. Keep going! After about 12 answers your log will show what you are best at.';
+  else{h+='You have answered <b>'+tot+'</b> questions. ';if(best)h+='Your strongest topic is <b>'+TOPICS[best.tp]+'</b>. ';h+=weak?'The topic to practise next is <b>'+TOPICS[weak.tp]+'</b>.':'Nothing needs extra practice right now. Brilliant work!'}
+  h+='</p></div>';
+  if(S.focus)h+='<div class="tip"><b>⚡ Booster:</b> '+TOPICS[S.focus]+' gives double stardust. Get 8 more answers on it going well to earn a comeback bonus.</div>';
+  h+='<div class="card"><b>Topics</b>';
+  for(const r of rows){
+    h+='<div class="tp"><div class="th"><b>'+TOPICS[r.tp]+'</b><span>';
+    if(r.n<5)h+='<span class="tag b">'+(r.n?'Just started':'Not tried yet')+'</span>';
+    else{const lv=r.a>=.85?['Strong','g']:r.a>=.65?['Good','y']:['Practise','o'];h+='<span class="tag '+lv[1]+'">'+lv[0]+'</span>';
+      const t=r.st.t;if(t.length>=4){const av=t.reduce((x,y)=>x+y,0)/t.length;h+='<span class="tag b">'+(av<=base*.6?'⚡ Speedy':av<=base*1.3?'Steady':'Careful')+'</span>'}
+      if(r.st.r.length>=16){const l=r.st.r.slice(-8),p=r.st.r.slice(-16,-8),m=x=>x.reduce((a,b)=>a+b,0)/x.length;if(m(l)-m(p)>=.15)h+='<span class="tag g">▲ Improving</span>'}}
+    h+='</span></div>'+(r.n>=5?'<div class="bar" role="img" aria-label="'+Math.round(r.a*100)+' percent"><i style="width:'+Math.round(r.a*100)+'%"></i></div>':'')+'</div>'}
+  h+='</div>';
+  const bd=Object.keys(S.badges).filter(k=>S.badges[k]);
+  if(bd.length)h+='<div class="card"><b>Comeback badges</b><p style="margin:6px 0 0">'+bd.map(k=>'🏅 '+TOPICS[k]+(S.badges[k]>1?' ×'+S.badges[k]:'')).join('<br>')+'</p></div>';
+  h+='<p class="mut sm" style="margin:8px 4px">Half marks for hints count as half right. Skipped and wrong answers count as not yet. Quick correct answers earn bonus stardust.</p></div>';
   return h;
 }
 function mapView(){
@@ -1139,7 +1316,7 @@ function guideView(){
 let C=null;
 function genQs(c,shift){
   const qs=[],seen=new Set(),t=tier();
-  for(let i=0;i<3;i++){let k=0,q;do{q=question(S.band,c,t,[S.day.date,c,S.band,t,shift,i,k].join('|'));k++}while(seen.has(q.q+(q.fig||''))&&k<8);seen.add(q.q+(q.fig||''));qs.push(q)}
+  for(let i=0;i<3;i++){let k=0,q;do{q=question(S.band,c,t,[S.day.date,c,S.year,t,shift,i,k].join('|'),S.year);k++}while(seen.has(q.q+(q.fig||''))&&k<8);seen.add(q.q+(q.fig||''));qs.push(q)}
   return qs;
 }
 function startChore(c){
@@ -1150,9 +1327,27 @@ function startChore(c){
 function startMission(id,mi,replay,practice){
   const P=PD(id),e=plS(id);
   if(!P)return;if(!replay&&!practice&&(e.m[mi]>0||(mi>0&&!(e.m[mi-1]>0))))return;
-  const M=mission(P,mi,S.band,S.ship+(replay?'|r'+(Date.now()%100000):''));
+  const M=mission(P,mi,S.band,S.ship+(replay?'|r'+(Date.now()%100000):''),S.year);
   C={mode:'mission',pid:id,mi,P,M,practice:!!(replay||practice),i:0,qs:M.qs,ans:'',ph:'ask',res:[],hint:[]};
   V.pick=null;V.reveal=null;V.view='brief';render();
+}
+/* ---- progress tracking ---- */
+const topicOf=q=>C.mode==='chore'?CHORETOPIC[C.c]:THEMETOPIC[q.th||C.P.theme];
+const quickTarget=q=>QUICK[S.band-1]*(q.mat?2.5:1)*(q.fig?2:1);
+function record(i,res){
+  const q=C.qs[i],tp=topicOf(q);if(!tp)return;
+  const st=S.stats[tp]=S.stats[tp]||{n:0,ok:0,r:[],t:[]},hint=!!C.hint[i];
+  st.n++;if(res===true)st.ok++;
+  st.r.push(res===true?(hint?.5:1):0);if(st.r.length>24)st.r.shift();
+  C.quick=C.quick||[];
+  if(res===true&&!hint&&C.tq){const el=(Date.now()-C.tq)/1000;if(el<120){st.t.push(Math.round(el));if(st.t.length>12)st.t.shift();C.quick[i]=el<=quickTarget(q)}}
+}
+const topicAcc=(tp,k)=>{const r=((S.stats[tp]||{}).r||[]).slice(-k);return r.length?r.reduce((a,b)=>a+b,0)/r.length:null};
+function updFocus(R,noReward){
+  if(S.focus&&!noReward){const st=S.stats[S.focus];
+    if(st&&st.n-S.focusN>=8&&topicAcc(S.focus,8)>=.8){S.dust+=30;S.fuel=Math.min(100,S.fuel+10);S.badges[S.focus]=(S.badges[S.focus]||0)+1;R.comeback=S.focus;S.focus=''}}
+  if(!S.focus){let w=null,wa=1;for(const tp in S.stats){if(S.stats[tp].r.length<6)continue;const a=topicAcc(tp,10);if(a<.7&&a<wa){w=tp;wa=a}}
+    if(w){S.focus=w;S.focusN=S.stats[w].n}}
 }
 const scoreOf=()=>C.res.reduce((a,r,i)=>a+(r===true?(C.hint[i]?.5:1):0),0);
 /* ---- sharing mat (drag and drop) ---- */
@@ -1297,6 +1492,7 @@ function choreView(){
   let h='<div class="wrap"><div class="top"><button class="btn small sec" data-act="back" aria-label="Leave">‹ Back</button><b>'+(mis?esc(C.P.name)+': '+C.M.title:R.n+(C.shift?' (extra shift)':''))+'</b><div class="dots" role="img" aria-label="Question '+(C.i+1)+' of 3">'+[0,1,2].map(i=>'<i class="'+(C.res[i]===true?'r':C.res[i]===false?'w':C.res[i]==='skip'?'s':i===C.i?'on':'')+'"></i>').join('')+'</div></div>';
   h+='<div class="qcard">'+(mis?'<div class="chap">Chapter '+q.chn+': '+q.ch+'</div><div class="msc">'+aliensScene(C.M,C.M.mood)+'</div>':'')+'<div class="q'+(q.q.length>40?' wd':'')+'">'+q.q+'</div>'+(q.fig||'')+'</div>';
   if(C.ph==='ask'){
+    if(C.tqi!==C.i){C.tqi=C.i;C.tq=Date.now()}
     if(C.hint[C.i])h+='<div class="hintbox" role="note"><b>Hint:</b> '+q.hint+'</div>';
     if(q.mat)h+='<div id="mat" class="mat">'+matInner(q)+'</div>';
     h+='<div style="text-align:center"><div id="ans" class="ans'+(C.ans?'':' ph')+'" aria-live="polite">'+(C.ans||'Your answer')+'</div></div>'
@@ -1305,7 +1501,7 @@ function choreView(){
      +'<button class="key wide" data-act="check">Check</button></div>';
   }else{
     const r=C.res[C.i];
-    h+='<div class="fb '+(r===true?'ok':r==='skip'?'sk':'no')+'" role="status"><h3>'+(r===true?(C.hint[C.i]?'Correct! (half marks for the hint)':'Correct! Well done!'):r==='skip'?'Skipped. The answer is '+q.a+'.':'Not quite. The answer is '+q.a+'.')+'</h3><div>'+q.exp+'</div></div><button class="btn full" style="margin-top:12px" data-act="next">'+(C.i===2?'Finish':'Next question')+'</button>';
+    h+='<div class="fb '+(r===true?'ok':r==='skip'?'sk':'no')+'" role="status"><h3>'+(r===true?(C.hint[C.i]?'Correct! (half marks for the hint)':'Correct! Well done!'):r==='skip'?'Skipped. The answer is '+q.a+'.':'Not quite. The answer is '+q.a+'.')+'</h3>'+(C.quick&&C.quick[C.i]?'<div class="qk">⚡ Quick answer! Bonus stardust.</div>':'')+'<div>'+q.exp+'</div></div><button class="btn full" style="margin-top:12px" data-act="next">'+(C.i===2?'Finish':'Next question')+'</button>';
   }
   return h+'</div>';
 }
@@ -1320,7 +1516,10 @@ function finishView(){
   else h+='<h2 style="text-align:center">'+ROOMS[C.c].n+' done!</h2>';
   h+='<div class="stars" aria-label="'+n+' out of 3 correct">'+'★'.repeat(n)+'<span style="color:#cfd3f0">'+'★'.repeat(3-n)+'</span></div><p style="text-align:center;margin:4px 0 10px">'+n+' out of 3 correct'+(hn?' ('+hn+' with a hint, worth half)':'')+'</p>';
   if(!mis&&R.meter)h+='<div class="rw"><span>'+ROOMS[C.c].n+' meter</span><span>+'+Math.round(R.meter)+'</span></div>';
-  h+='<div class="rw"><span>Stardust</span><span>+'+R.dust+'</span></div>';
+  if(R.qk)h+='<div class="rw"><span>⚡ Quick answers ×'+R.qk+'</span><span>+'+2*R.qk+' bonus</span></div>';
+  if(R.boost)h+='<div class="rw"><span>Booster: '+TOPICS[R.boost]+'</span><span>Stardust ×2</span></div>';
+  h+='<div class="rw"><span><b>Stardust earned</b></span><span><b>+'+R.dust+'</b></span></div>';
+  if(R.comeback)h+='<div class="rw"><span>Comeback! You have improved at '+TOPICS[R.comeback]+'</span><span>+30 stardust, +10 fuel</span></div>';
   if(!mis)h+='<div class="rw"><span>Warp fuel</span><span>+'+R.fuel+'</span></div>';
   if(R.bonus)h+='<div class="rw"><span>All 5 chores done today!</span><span>+15 stardust, +10 fuel</span></div>';
   if(R.extra)h+='<div class="rw"><span>Extra shift</span><span>No meter boost, small bonus</span></div>';
@@ -1334,10 +1533,12 @@ function applyRewards(){
   rollDay();
   const sc=scoreOf();
   if(C.mode==='mission'){
-    const R={dust:C.practice?0:10+Math.round(10*sc)};C.rw=R;
+    const qk=C.practice?0:(C.quick||[]).filter(Boolean).length,bt=!C.practice&&S.focus&&C.qs.some(q=>topicOf(q)===S.focus)?S.focus:'';
+    const R={dust:C.practice?0:(10+Math.round(10*sc)+2*qk)*(bt?2:1),qk,boost:bt};C.rw=R;
+    if(C.practice)updFocus(R,true);
     if(!C.practice){
       const set=()=>PLANETS.filter(p=>!visited(p.id)&&unl(p.id)).map(p=>p.id),before=set();
-      plS(C.pid).m[C.mi]=Math.max(1,Math.round(sc));S.dust+=R.dust;
+      plS(C.pid).m[C.mi]=Math.max(1,Math.round(sc));S.dust+=R.dust;updFocus(R);
       C.newU=set().filter(x=>!before.includes(x));save();
     }
     return;
@@ -1345,14 +1546,16 @@ function applyRewards(){
   const c=C.c,first=!S.day.done[c],R={meter:0,dust:0,fuel:0,bonus:false,extra:!first};
   if(first){R.meter=4+8*sc+2*sc*(S.lvl[c]-1);R.dust=Math.round(3*sc);R.fuel=Math.round(2*sc);S.res[c]=Math.min(100,S.res[c]+R.meter);S.day.done[c]=true}
   else{R.dust=Math.round(sc);R.fuel=Math.round(sc)}
+  const qk=(C.quick||[]).filter(Boolean).length,bt=S.focus&&C.qs.some(q=>topicOf(q)===S.focus)?S.focus:'';
+  R.qk=qk;R.boost=bt;R.dust=(R.dust+2*qk)*(bt?2:1);
   S.day.shifts[c]=(S.day.shifts[c]||0)+1;
   if(CHORES.every(k=>S.day.done[k])&&!S.day.bonus){S.day.bonus=true;R.bonus=true;R.dust+=15;R.fuel+=10;S.streak=S.full===yest()?S.streak+1:1;S.full=dstr()}
-  S.dust+=R.dust;S.fuel=Math.min(100,S.fuel+R.fuel);C.rw=R;save();
+  S.dust+=R.dust;S.fuel=Math.min(100,S.fuel+R.fuel);updFocus(R);C.rw=R;save();
 }
 function checkAns(){
   if(!C||C.ph!=='ask'||C.ans===''||C.ans==='.')return;
   const v=parseFloat(C.ans),q=C.qs[C.i];
-  C.res[C.i]=Math.abs(v-q.a)<1e-6;C.ph='fb';render();
+  C.res[C.i]=Math.abs(v-q.a)<1e-6;record(C.i,C.res[C.i]);C.ph='fb';render();
 }
 function nextQ(){
   if(C.i===2){applyRewards();V.view='fin';render();return}
@@ -1412,7 +1615,7 @@ function endStory(){
 /* ================= onboarding, settings ================= */
 const AD=['Rocket','Moon','Comet','Star','Nebula','Galaxy','Cosmic','Zoomy','Astro','Orbit','Turbo','Fizzy','Wobbly','Sparkly'],NO=['Sprout','Muffin','Cookie','Biscuit','Noodle','Goose','Cupcake','Zebra','Waffle','Otter','Pickle','Bunny','Jellybean','Penguin'];
 const rndName=()=>AD[Math.floor(Math.random()*AD.length)]+' '+NO[Math.floor(Math.random()*NO.length)];
-function pillsH(sel){return '<div class="pills" role="group" aria-label="School years">'+[1,2,3].map(b=>'<button class="pill" data-act="band" data-b="'+b+'" aria-pressed="'+(b===sel)+'">'+BANDS[b].replace('Years ','Years<br>')+'</button>').join('')+'</div>'}
+function pillsH(sel){return '<div class="pills six" role="group" aria-label="School year">'+[1,2,3,4,5,6].map(y=>'<button class="pill" data-act="band" data-b="'+y+'" aria-pressed="'+(y===sel)+'">Year '+y+'</button>').join('')+'</div>'}
 function onboardView(){
   return '<div class="wrap" style="padding-bottom:30px"><div style="text-align:center;margin:14px 0 6px"><h1 style="font-size:40px">Starboard Sums</h1><p class="mut" style="margin:4px 0 0">Run your spaceship with maths</p></div>'
    +'<div style="display:flex;justify-content:center;gap:4px;margin:6px 0 -4px">'+[0,1,2,3,4,5,6,7].map(i=>crewSVG(i,'happy',42)).join('')+'</div>'
@@ -1422,7 +1625,7 @@ function onboardView(){
    +'<div class="field">Which school years?</div>'+pillsH(V.ob.band)+'<div id="obm" class="note" style="color:#b3261e" role="alert"></div><button class="btn full" style="margin-top:8px" data-act="launch">Launch!</button></div></div>';
 }
 function settingsView(){
-  return '<div class="ov" role="dialog" aria-label="Settings"><div class="card" style="max-height:92vh;overflow:auto"><h2>Settings</h2><label class="field" for="sn">Ship name</label><input id="sn" class="inp" maxlength="20" value="'+esc(S.ship)+'"><label class="field" for="sc">Captain name</label><input id="sc" class="inp" maxlength="14" value="'+esc(S.cap)+'"><div class="field">School years</div>'+pillsH(V.sb||S.band)
+  return '<div class="ov" role="dialog" aria-label="Settings"><div class="card" style="max-height:92vh;overflow:auto"><h2>Settings</h2><label class="field" for="sn">Ship name</label><input id="sn" class="inp" maxlength="20" value="'+esc(S.ship)+'"><label class="field" for="sc">Captain name</label><input id="sc" class="inp" maxlength="14" value="'+esc(S.cap)+'"><div class="field">School years</div>'+pillsH(V.sb||S.year)
    +'<p class="note">Changing years only changes new chores. Your ship stays as it is.</p><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" data-act="setsave" style="flex:1">Save</button><button class="btn sec" data-act="setclose">Close</button></div>'
    +'<div class="field" style="margin-top:14px">Prototype shortcuts</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small sec" data-act="cheat">Fill fuel and stardust</button><button class="btn small sec" data-act="unlockall">Unlock the whole map</button><button class="btn small sec" data-act="practice">Try a practice mission</button><button class="btn small sec" data-act="storyreplay">Replay the story</button></div>'
    +'<button class="btn bad full small" style="margin-top:14px" data-act="setreset">'+(V.reset?'Tap again to erase everything':'Start a new ship')+'</button></div></div>';
@@ -1436,8 +1639,8 @@ function render(){
   else if(V.view==='chore')h=choreView();
   else if(V.view==='fin')h=finishView();
   else{
-    h=V.tab==='up'?upView():V.tab==='map'?mapView():shipView();
-    h+='<nav class="tabs" aria-label="Sections">'+[['ship','Ship'],['map','Star map'],['up','Upgrades']].map(t=>'<button class="tab" data-act="tab" data-t="'+t[0]+'" '+(V.tab===t[0]?'aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</nav>';
+    h=V.tab==='up'?upView():V.tab==='map'?mapView():V.tab==='log'?logView():shipView();
+    h+='<nav class="tabs" aria-label="Sections">'+[['ship','Ship'],['map','Star map'],['up','Upgrades'],['log','Log']].map(t=>'<button class="tab" data-act="tab" data-t="'+t[0]+'" '+(V.tab===t[0]?'aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</nav>';
     if(V.pick)h+=sheetView();
     if(V.guide!==null)h+=guideView();
     if(V.settings)h+=settingsView();
@@ -1452,7 +1655,7 @@ function act(a,d){
     case 'launch':{const s=$('shipn').value.trim(),c=$('capn').value.trim();V.ob.ship=s;V.ob.cap=c;
       if(!s){$('obm').textContent='Give your spaceship a name first.';$('shipn').focus();return}
       if(!c){$('obm').textContent='Type your captain name.';$('capn').focus();return}
-      S=fresh();S.ship=s;S.cap=c;S.band=V.ob.band;S.ready=true;save();V.view='story';V.sp=0;V.tab='ship';render();break}
+      S=fresh();S.ship=s;S.cap=c;S.year=V.ob.band;S.band=Math.ceil(S.year/2);S.ready=true;save();V.view='story';V.sp=0;V.tab='ship';render();break}
     case 'snext':V.sp=Math.min(3,V.sp+1);render();window.scrollTo(0,0);break;
     case 'sprev':V.sp=Math.max(0,V.sp-1);render();break;
     case 'send':endStory();break;
@@ -1480,16 +1683,16 @@ function act(a,d){
     case 'mrow':matRow(+d.v);break;
     case 'mmove':matMove(d.f,d.t);break;
     case 'hint':if(C&&C.ph==='ask'&&!C.hint[C.i]){C.hint[C.i]=true;render()}break;
-    case 'skip':if(C&&C.ph==='ask'){C.res[C.i]='skip';C.ph='fb';render()}break;
+    case 'skip':if(C&&C.ph==='ask'){C.res[C.i]='skip';record(C.i,'skip');C.ph='fb';render()}break;
     case 'next':nextQ();break;
     case 'home':C=null;V.view='ship';V.tab=d.t||'ship';render();window.scrollTo(0,0);break;
     case 'buylv':{const c=d.c,cost=LVCOST[S.lvl[c]];if(cost&&S.dust>=cost){S.dust-=cost;S.lvl[c]++;save();render()}break}
     case 'revok':V.reveal=null;render();break;
-    case 'settings':V.settings=true;V.reset=false;V.sb=S.band;render();break;
+    case 'settings':V.settings=true;V.reset=false;V.sb=S.year;render();break;
     case 'setclose':V.settings=false;V.reset=false;render();break;
-    case 'setsave':{const s=$('sn').value.trim(),c=$('sc').value.trim();if(s)S.ship=s;if(c)S.cap=c;S.band=V.sb||S.band;save();V.settings=false;render();break}
+    case 'setsave':{const s=$('sn').value.trim(),c=$('sc').value.trim();if(s)S.ship=s;if(c)S.cap=c;if(V.sb){S.year=V.sb;S.band=Math.ceil(V.sb/2)}save();V.settings=false;render();break}
     case 'cheat':S.fuel=100;S.dust+=200;CHORES.forEach(c=>S.res[c]=Math.max(S.res[c],80));save();V.settings=false;render();break;
-    case 'setreset':if(!V.reset){V.reset=true;render()}else{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();V={view:'onboard',tab:'ship',guide:null,ob:{ship:'',cap:'',band:2}};render()}break;
+    case 'setreset':if(!V.reset){V.reset=true;render()}else{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();V={view:'onboard',tab:'ship',guide:null,ob:{ship:'',cap:'',band:3}};render()}break;
   }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset)});
@@ -1501,7 +1704,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.ready&&V.view==='ship'&&!V.settings&&!V.warp&&V.guide===null){const d=drain();rollDay();if(d>=4)V.away=Math.round(d);save();render()}});
 function boot(){
   load();
-  if(!S.ready){V={view:'onboard',tab:'ship',guide:null,ob:{ship:'',cap:'',band:2}};render();return}
+  if(!S.ready){V={view:'onboard',tab:'ship',guide:null,ob:{ship:'',cap:'',band:3}};render();return}
   rollDay();const d=drain();if(d>=4)V.away=Math.round(d);if(!S.storied){V.view='story';V.sp=0}else if(!S.guided)V.guide=0;save();render();
 }
 window.__sc={matTool,matRow,matMove,matGet,get S(){return S},set S(v){S=v},get V(){return V},get C(){return C},act,render,startChore,startMission,doWarp,PD,mdone,unl,visited,planetSVG,crewSVG,alienSVG,aliensScene,genQs,boot,applyRewards,checkAns,nextQ,keyIn,save,drain,toast};
